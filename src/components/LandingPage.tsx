@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, Building2, Check, CreditCard, Lock, ShieldCheck } from 'lucide-react';
-import heroImg from '../assets/images/hero_bank_headquarters_1797343161502.jpg';
+import heroImg from '../assets/images/cy_titrustfund_bank_at_dusk.png';
 import cardShowcaseImg from '../assets/images/banking_card_showcase_1797343161472.jpg';
 
 interface LandingPageProps {
@@ -75,62 +75,58 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onEnterPortal }) => {
 
       <main>
         {/* Hero Section */}
-        <section className="max-w-[1200px] mx-auto px-6 pt-12 pb-10 lg:pt-16 lg:pb-14">
-          <div className="grid lg:grid-cols-12 gap-10 items-stretch">
-            <div className="lg:col-span-6 flex flex-col justify-between py-2">
-              <div>
-                <p className="text-xs font-medium tracking-wide text-slate-500 mb-4">
-                  Cytitrustfund Bank PLC · London &amp; New York Clearing
-                </p>
-                <h1
-                  className="font-display font-semibold tracking-tight text-slate-900 leading-[1.08] mb-5"
-                  style={{ fontSize: 'clamp(2.25rem, 4vw, 3.6rem)', textWrap: 'balance' }}
-                >
-                  Private and commercial banking built for clarity
-                </h1>
-                <p className="text-base leading-relaxed text-slate-600 max-w-xl mb-8">
-                  Manage multi-currency operating balances, institutional treasury reserves,
-                  automated standing orders, and private metal cards from a unified ledger
-                  designed for fast settlement.
-                </p>
+        <section className="max-w-[1200px] mx-auto px-6 pt-8 pb-10 lg:pt-10 lg:pb-14">
+          <div className="w-full aspect-[16/9] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+            {!heroImgFailed ? (
+              <img
+                src={heroImg}
+                alt="Cytitrustfund Bank PLC headquarters at dusk"
+                referrerPolicy="no-referrer"
+                onError={() => setHeroImgFailed(true)}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full min-h-[320px] bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 flex flex-col items-center justify-center p-8 text-white">
+                <Building2 className="w-10 h-10 mb-3 text-slate-300" aria-hidden="true" />
+                <p className="font-display text-lg font-medium">Cytitrustfund Bank PLC</p>
+                <p className="text-sm text-slate-300 mt-1">Bishopsgate Private &amp; Institutional Banking</p>
               </div>
+            )}
+          </div>
 
-              <div className="flex flex-wrap items-center gap-6">
-                <button
-                  type="button"
-                  onClick={() => onEnterPortal('overview')}
-                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-blue-950 rounded-lg hover:bg-blue-900 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-900"
-                >
-                  Access Online Portal
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <a
-                  href="#accounts"
-                  className="text-sm font-medium text-slate-700 hover:text-slate-900 underline underline-offset-4 whitespace-nowrap shrink-0"
-                >
-                  Compare account tiers
-                </a>
-              </div>
+          <div className="mt-10 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div className="max-w-3xl">
+              <p className="text-xs font-medium tracking-wide text-slate-500 mb-3">
+                Cytitrustfund Bank PLC · London &amp; New York Clearing
+              </p>
+              <h1
+                className="font-display font-semibold tracking-tight text-slate-900 leading-[1.08] mb-4"
+                style={{ fontSize: 'clamp(2.25rem, 4vw, 3.6rem)', textWrap: 'balance' }}
+              >
+                Private and commercial banking built for clarity
+              </h1>
+              <p className="text-base leading-relaxed text-slate-600 max-w-2xl">
+                Manage multi-currency operating balances, institutional treasury reserves,
+                automated standing orders, and private metal cards from a unified ledger
+                designed for fast settlement.
+              </p>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="h-full min-h-[320px] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-                {!heroImgFailed ? (
-                  <img
-                    src={heroImg}
-                    alt="Cytitrustfund Bank PLC limestone and glass headquarters at dusk"
-                    referrerPolicy="no-referrer"
-                    onError={() => setHeroImgFailed(true)}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full min-h-[320px] bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 flex flex-col items-center justify-center p-8 text-white">
-                    <Building2 className="w-10 h-10 mb-3 text-slate-300" aria-hidden="true" />
-                    <p className="font-display text-lg font-medium">Cytitrustfund Bank PLC</p>
-                    <p className="text-sm text-slate-300 mt-1">Bishopsgate Private &amp; Institutional Banking</p>
-                  </div>
-                )}
-              </div>
+            <div className="flex flex-wrap items-center gap-6 shrink-0 lg:pb-1">
+              <button
+                type="button"
+                onClick={() => onEnterPortal('overview')}
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-blue-950 rounded-lg hover:bg-blue-900 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-900"
+              >
+                Access Online Portal
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <a
+                href="#accounts"
+                className="text-sm font-medium text-slate-700 hover:text-slate-900 underline underline-offset-4 whitespace-nowrap shrink-0"
+              >
+                Compare account tiers
+              </a>
             </div>
           </div>
 
